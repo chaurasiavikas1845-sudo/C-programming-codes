@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikas C Programming Hub</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--light:#f3f6fc;--ink:#172033;--muted:#64748b;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--ink)}
+header{background:linear-gradient(120deg,#14213d,#2563eb);color:white;padding:28px 6%;}header h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px)}header p{margin:0;color:#dbeafe}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}nav button{border:1px solid #ffffff66;background:#ffffff18;color:white;padding:10px 15px;border-radius:9px;cursor:pointer}nav button.active,nav button:hover{background:white;color:#1d4ed8}
+main{max-width:1100px;margin:26px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat,.panel,.question{background:white;border-radius:14px;padding:18px;box-shadow:0 4px 18px #0f172a0b}.stat strong{display:block;font-size:25px;color:var(--blue)}.stat span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:14px}.toolbar input{flex:1;min-width:190px}
+h2{font-size:22px;margin:0 0 14px}.question{margin-bottom:14px}.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:12px;background:#eaf1ff;color:#1d4ed8;padding:5px 9px;border-radius:20px}.question h3{font-size:17px;line-height:1.45}.options{display:grid;gap:8px}.option{border:1px solid #dbe2ee;border-radius:9px;padding:10px 12px;cursor:pointer}.option:hover{border-color:var(--blue);background:#f8faff}.option input{margin-right:8px}.feedback{margin-top:10px;padding:10px;border-radius:8px;display:none;line-height:1.5}.feedback.good{display:block;background:#ecfdf3;color:var(--green)}.feedback.bad{display:block;background:#fef2f2;color:var(--red)}.explain{color:#475569;font-size:14px;margin-top:5px}.btn{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:600}.btn.secondary{background:#e2e8f0;color:#1e293b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#compiler textarea{width:100%;min-height:190px;background:#0b1220;color:#e2e8f0;border:0;border-radius:10px;padding:14px;font:14px/1.5 Consolas,monospace;resize:vertical}#output{background:#0b1220;color:#a7f3d0;padding:14px;border-radius:9px;min-height:55px;white-space:pre-wrap;font:14px Consolas,monospace}
+.note{color:var(--muted);font-size:13px;line-height:1.5}.empty{padding:25px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.qtop{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <h1>💻 Vikas C Programming Hub</h1>
+  <p>Learn C programming, revise important questions and test your knowledge.</p>
+  <nav>
+    <button class="active" data-view="practice">Practice Questions</button>
+    <button data-view="compiler">Code Playground</button>
+    <button data-view="about">About</button>
+  </nav>
+</header>
+<main>
+  <section id="practice">
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>Practice questions</span></div>
+      <div class="stat"><strong id="attempted">0</strong><span>Questions attempted</span></div>
+      <div class="stat"><strong id="score">0%</strong><span>Accuracy</span></div>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search questions or topics...">
+      <select id="topic"><option value="all">All topics</option><option>Basics</option><option>Operators</option><option>Conditions</option><option>Loops</option><option>Arrays</option><option>Strings</option><option>Functions</option><option>Pointers</option><option>Structures</option><option>Files</option></select>
+      <select id="level"><option value="all">All levels</option><option>Easy</option><option>Medium</option></select>
+    </div>
+    <h2>Important C questions</h2>
+    <div id="questionList"></div>
+  </section>
+
+  <section id="compiler" hidden>
+    <div class="panel">
+      <h2> C code playground</h2>
+      <p>Write or edit a C program, then open an online compiler to compile and run it.</p>
+      <textarea id="code" spellcheck="false">#include <stdio.h>
+
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("Sum = %d\\n", a + b);
+    return 0;
+}</textarea>
+      <div class="actions">
+        <button class="btn" id="copyCode">Copy code</button>
+        <button class="btn secondary" id="openCompiler">Open online C compiler ↗</button>
+      </div>
+      <p class="note">This page is a practice and learning tool. C code is not executed inside this website. Use the online compiler link to compile and run programs safely.</p>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Suggested practice programs</h2>
+      <ul><li>Print Hello World</li><li>Add, subtract, multiply and divide two numbers</li><li>Check even or odd</li><li>Find the largest of three numbers</li><li>Check prime number</li><li>Find factorial of a number</li><li>Check Armstrong number</li><li>Reverse a number</li><li>Find sum of array elements</li><li>Find string length without strlen()</li></ul>
+    </div>
+  </section>
+
+  <section id="about" hidden>
+    <div class="panel">
+      <h2>About C Practice Hub</h2>
+      <p>A beginner-friendly website for students to revise important C programming concepts and practise multiple-choice questions.</p>
+      <ul><li>Choose a topic and difficulty level.</li><li>Select an answer to get instant feedback.</li><li>Read the explanation after each attempt.</li><li>Track your attempts and accuracy.</li><li>Use the code playground to prepare programs in an online compiler.</li></ul>
+      <p class="note">Tip: Try to solve each question yourself before checking the answer. Practise writing the program, not only memorising the output.</p>
+    </div>
+  </section>
+</main>
+<footer>Created by Vikas • Keep practising, keep coding! 🚀</footer>
+<script>
+const questions = [
+{t:"Basics",l:"Easy",q:"Which header file is required for printf() and scanf()?",o:["<conio.h>","<stdio.h>","<math.h>","<string.h>"],a:1,e:"stdio.h means standard input/output. It declares functions such as printf() and scanf()."},
+{t:"Basics",l:"Easy",q:"Which symbol is used to end most statements in C?",o:[" : ", ";", ".", ","],a:1,e:"A semicolon (;) marks the end of a statement in C."},
+{t:"Basics",l:"Easy",q:"Which is the correct entry point of a standard C program?",o:["start()","main()","begin()","run()"],a:1,e:"Program execution begins at the main() function."},
+{t:"Basics",l:"Easy",q:"Which format specifier is commonly used to print an int?",o:["%f","%c","%d","%s"],a:2,e:"%d is used for an integer value."},
+{t:"Basics",l:"Easy",q:"Which data type stores a single character?",o:["int","char","float","double"],a:1,e:"char stores a character, such as 'A'."},
+{t:"Operators",l:"Easy",q:"What is the result of 10 % 3 in C?",o:["3","1","0","3.33"],a:1,e:"The modulus operator % returns the remainder. 10 divided by 3 leaves remainder 1."},
+{t:"Operators",l:"Easy",q:"Which operator checks equality?",o:["=","==","!=","<="],a:1,e:"== compares two values. = assigns a value."},
+{t:"Conditions",l:"Easy",q:"Which statement is used for decision-making?",o:["if","printf","scanf","include"],a:0,e:"The if statement runs a block when its condition is true."},
+{t:"Conditions",l:"Medium",q:"What is printed? int x=5; if(x>3) printf(\"Yes\"); else printf(\"No\");",o:["No","Yes","5","Error"],a:1,e:"5 is greater than 3, so the if block prints Yes."},
+{t:"Loops",l:"Easy",q:"Which loop always executes its body at least once?",o:["for","while","do-while","None"],a:2,e:"A do-while loop checks its condition after executing the body."},
+{t:"Loops",l:"Easy",q:"What does break do inside a loop?",o:["Skips one iteration","Ends the loop","Restarts the loop","Ends the program always"],a:1,e:"break immediately exits the nearest enclosing loop or switch."},
+{t:"Loops",l:"Medium",q:"How many times does this loop run? for(int i=1;i<=5;i++)",o:["4","5","6","Infinite"],a:1,e:"The values of i are 1, 2, 3, 4 and 5: five iterations."},
+{t:"Arrays",l:"Easy",q:"What is the index of the first element in a C array?",o:["0","1","-1","Depends on size"],a:0,e:"C arrays use zero-based indexing."},
+{t:"Arrays",l:"Medium",q:"How many elements are in int a[10]?",o:["9","10","11","Depends on values"],a:1,e:"The declared array has space for 10 integers, indexed from 0 to 9."},
+{t:"Strings",l:"Easy",q:"Which character marks the end of a C string?",o:["\\n","\\0","\\t","EOF"],a:1,e:"C strings end with the null character, written as \\0."},
+{t:"Strings",l:"Easy",q:"Which header file declares strlen()?",o:["stdio.h","stdlib.h","string.h","ctype.h"],a:2,e:"strlen() is declared in string.h."},
+{t:"Functions",l:"Easy",q:"What is a function prototype?",o:["A function call","A declaration of a function's interface","A loop","A variable"],a:1,e:"A prototype tells the compiler the function name, return type and parameter types."},
+{t:"Functions",l:"Medium",q:"Which keyword sends a value back from a function?",o:["break","continue","return","exit"],a:2,e:"return ends the function and can pass a value to its caller."},
+{t:"Pointers",l:"Easy",q:"Which operator gives the address of a variable?",o:["*","&","%","#"],a:1,e:"The address-of operator & returns a variable's memory address."},
+{t:"Pointers",l:"Easy",q:"What does a pointer store?",o:["Only characters","A memory address","A loop count","A file name"],a:1,e:"A pointer variable stores the address of another object or function."},
+{t:"Structures",l:"Easy",q:"Which keyword is used to define a structure?",o:["class","struct","union","record"],a:1,e:"The struct keyword groups variables, possibly of different data types."},
+{t:"Files",l:"Easy",q:"Which function opens a file in C?",o:["openfile()","fopen()","fileopen()","readfile()"],a:1,e:"fopen() opens a file and returns a FILE pointer (or NULL on failure)."}
+];
+let attempted=new Set(),correct=new Set();
+const list=document.getElementById('questionList');
+function render(){
+ const term=document.getElementById('search').value.toLowerCase(), topic=document.getElementById('topic').value, level=document.getElementById('level').value;
+ const filtered=questions.map((q,i)=>({...q,i})).filter(q=>(topic==='all'||q.t===topic)&&(level==='all'||q.l===level)&&(q.q.toLowerCase().includes(term)||q.t.toLowerCase().includes(term)));
+ document.getElementById('total').textContent=questions.length;
+ document.getElementById('attempted').textContent=attempted.size;
+ document.getElementById('score').textContent=attempted.size?Math.round(correct.size/attempted.size*100)+'%':'0%';
+ list.innerHTML='';
+ if(!filtered.length){list.innerHTML='<div class="panel empty">No questions found. Try another search or topic.</div>';return}
+ filtered.forEach(q=>{
+  const card=document.createElement('article');card.className='question';
+  card.innerHTML=`<div class="qtop"><span class="tag">${q.t}</span><span class="note">${q.l} • Question ${q.i+1}</span></div><h3>${q.i+1}. ${q.q.replaceAll('<','&lt;').replaceAll('>','&gt;')}</h3><div class="options">${q.o.map((v,j)=>`<label class="option"><input type="radio" name="q${q.i}" value="${j}"> ${v.replaceAll('<','&lt;').replaceAll('>','&gt;')}</label>`).join('')}</div><div class="actions"><button class="btn check">Check answer</button><button class="btn secondary reset">Reset</button></div><div class="feedback"></div>`;
+  const feedback=card.querySelector('.feedback');
+  card.querySelector('.check').addEventListener('click',()=>{
+   const selected=card.querySelector('input:checked');
+   if(!selected){feedback.className='feedback bad';feedback.textContent='Please select an answer first.';return}
+   attempted.add(q.i);
+   if(Number(selected.value)===q.a){correct.add(q.i);feedback.className='feedback good';feedback.innerHTML='Correct! ✓ <div class="explain">'+q.e+'</div>'}
+   else{correct.delete(q.i);feedback.className='feedback bad';feedback.innerHTML='Not quite. Correct answer: '+q.o[q.a].replaceAll('<','&lt;').replaceAll('>','&gt;')+'<div class="explain">'+q.e+'</div>'}
+   renderStats();
+  });
+  card.querySelector('.reset').addEventListener('click',()=>{card.querySelectorAll('input').forEach(x=>x.checked=false);feedback.className='feedback';feedback.textContent='';});
+  list.appendChild(card);
+ });
+}
+function renderStats(){document.getElementById('attempted').textContent=attempted.size;document.getElementById('score').textContent=attempted.size?Math.round(correct.size/attempted.size*100)+'%':'0%'}
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ ['practice','compiler','about'].forEach(id=>document.getElementById(id).hidden=id!==btn.dataset.view);
+}));
+['search','topic','level'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
+document.getElementById('copyCode').addEventListener('click',async()=>{const b=document.getElementById('copyCode');try{await navigator.clipboard.writeText(document.getElementById('code').value);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy code',1400)}catch(e){b.textContent='Select and copy manually'}});
+document.getElementById('openCompiler').addEventListener('click',()=>window.open('https://www.programiz.com/c-programming/online-compiler/','_blank','noopener'));
+render();
+</script>
+</body>
+</html>
